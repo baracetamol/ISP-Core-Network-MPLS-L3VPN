@@ -1,174 +1,126 @@
-
 # ISP Core Network Infrastructure with MPLS L3VPN, BGP & OSPF
 
 ![Platform](https://img.shields.io/badge/Platform-PNETLab-blue)
 ![RouterOS](https://img.shields.io/badge/RouterOS-7.6-red)
-![MPLS](https://img.shields.io/badge/MPLS-L3VPN-orange)
-![Status](https://img.shields.io/badge/Status-Lab%20Completed-green)
+![MPLS](https://img.shields.io/badge/MPLS-L3VPN-green)
+![Status](https://img.shields.io/badge/Lab-Completed-success)
 
-## 1. Project Overview
+## Project Overview
 
-This project demonstrates the design, implementation,
-and verification of an ISP-style core network using
-MikroTik RouterOS and PNETLab.
+This project demonstrates the design, implementation, and validation of a simulated Internet Service Provider (ISP) network infrastructure using MikroTik RouterOS and Cisco IOS.
 
-The network provides isolated MPLS Layer 3 VPN services
-for multiple customers, centralized internet connectivity,
-redundant core routing, and network security policies.
+The network delivers isolated MPLS Layer 3 VPN services, centralized internet connectivity, redundant core routing, and customer security policies.
 
-## 2. Project Objectives
+## Network Topology
 
-- Design a scalable ISP core network architecture.
+![Network Topology](Topology/Network-Topology.png)
+
+## Project Objectives
+
+- Design a redundant ISP core network.
 - Implement OSPF as the provider routing protocol.
-- Establish MPLS label distribution using LDP.
-- Implement MP-BGP VPNv4 route exchange.
-- Provide isolated customer services using VRFs.
-- Deliver centralized internet connectivity.
-- Implement customer isolation and security policies.
-- Validate core network redundancy and failover.
+- Establish MPLS transport using LDP.
+- Implement MP-BGP VPNv4 routing.
+- Provide isolated customer connectivity using VRFs.
+- Deliver centralized internet access using BGP and NAT.
+- Implement customer isolation and ingress security.
+- Validate core network failover.
 
-## 3. Network Topology
+## Technologies Used
 
-The network consists of 16 devices and one internet cloud,
-connected through 19 network links.
+| Technology | Purpose |
+|---|---|
+| PNETLab | Network simulation |
+| MikroTik RouterOS 7.6 | Routing and MPLS |
+| Cisco IOS 15.2 | Layer 2 switching |
+| OSPF | Provider core routing |
+| MPLS / LDP | Label switching and distribution |
+| MP-BGP VPNv4 | Customer VPN route exchange |
+| eBGP | Upstream ISP connectivity |
+| VRF | Customer routing isolation |
+| ECMP | Redundant core paths |
+| NAT | Centralized internet access |
+| Firewall | Customer and provider protection |
 
-| Device Type | Quantity |
+## Network Infrastructure
+
+| Component | Quantity |
 |---|---:|
 | Upstream ISP Router | 1 |
 | BGP Edge Router | 1 |
 | Provider Core Routers | 2 |
 | Provider Edge Routers | 2 |
 | Customer Edge Routers | 4 |
-| Cisco Layer 2 Switches | 2 |
+| Layer 2 Switches | 2 |
 | Virtual PCs | 4 |
+| Total Devices | 16 |
+| Network Links | 19 |
+| Customer VPNs | 2 |
 
-## 4. Technologies Used
+## Customer VPN Services
 
-| Technology | Purpose |
-|---|---|
-| PNETLab | Network emulation |
-| MikroTik RouterOS 7.6 | Routing and MPLS services |
-| Cisco IOS | Layer 2 switching |
-| OSPF | Provider core routing |
-| MPLS | Label-based packet forwarding |
-| LDP | MPLS label distribution |
-| MP-BGP VPNv4 | Customer VPN route exchange |
-| eBGP | Upstream ISP connectivity |
-| VRF | Customer routing isolation |
-| ECMP | Equal-cost redundant routing |
-| NAT | Centralized internet access |
-| Firewall | Network security and isolation |
+| Customer | VRF | Route Target | LAN Networks |
+|---|---|---|---|
+| Customer A | VRF-A | 65000:100 | 192.168.10.0/24, 192.168.20.0/24 |
+| Customer B | VRF-B | 65000:200 | 192.168.30.0/24, 192.168.40.0/24 |
 
-## 5. Customer VPN Services
-
-Two independent MPLS Layer 3 VPN services were implemented.
-
-| Customer | VRF | Site 1 | Site 2 | Route Target |
-|---|---|---|---|---|
-| Customer A | VRF-A | 192.168.10.0/24 | 192.168.20.0/24 | 65000:100 |
-| Customer B | VRF-B | 192.168.30.0/24 | 192.168.40.0/24 | 65000:200 |
-
-Each customer can communicate between its own remote
-sites and access the internet while remaining isolated
-from the other customer network.
-
-## 6. Network Security
-
-The implemented security architecture includes:
-
-- VRF-based customer separation.
-- Route target-based VPN route isolation.
-- Customer ingress anti-spoofing policies.
-- Inter-customer traffic filtering.
-- Provider network protection.
-- BGP route filtering.
-- Connection marking and VRF-aware return routing.
-
-## 7. Testing and Verification
+## Implementation Results
 
 | Test | Result |
 |---|---|
-| OSPF Core Adjacencies | 7 Established |
-| MPLS LDP Sessions | 7 Operational |
-| BGP Peerings | 4 Established |
-| Customer A VPN Connectivity | Passed |
-| Customer B VPN Connectivity | Passed |
-| Customer Internet Connectivity | 100/100 Successful Pings |
-| Cross-Customer Isolation | Passed |
-| P1 Failure Simulation | Passed |
-| P2 Failure Simulation | Passed |
-| Post-Failover Connectivity | 40/40 Successful Pings |
-| Final Core Recovery | Passed |
+| OSPF Adjacencies | 7/7 established |
+| MPLS LDP Sessions | 7/7 operational |
+| BGP Sessions | 4 established |
+| Customer Site-to-Site Connectivity | Passed |
+| Customer Internet ICMP Tests | 100/100 successful |
+| Customer Isolation | Passed |
+| Provider Network Protection | Passed |
+| Core Failover Tests | 40/40 successful after convergence |
+| 1500-byte DF Connectivity | Passed under normal operation |
+| Configuration Backups | Completed |
 
-## 8. Project Advantages
+## Repository Structure
 
-- Redundant provider core architecture.
-- Scalable multi-customer VPN services.
-- Logical separation of customer networks.
-- Centralized internet service management.
-- Efficient routing through ECMP.
-- Improved core network resilience.
-- Simplified customer service provisioning.
+| Directory | Description |
+|---|---|
+| [Topology](Topology/) | Network architecture and editable Draw.io diagram |
+| [Documentation](Documentation/) | Detailed technical implementation report |
+| [Configurations](Configurations/) | Router and switch configuration files |
+| [Verification](Verification/) | Network testing and verification evidence |
+| [Presentation](Presentation/) | Professional project presentation |
 
-## 9. Current Limitations and Future Improvements
+## Key Benefits
 
-This project is a functional network engineering lab,
-rather than a production deployment.
+- Redundant provider core connectivity.
+- Isolated customer routing environments.
+- Centralized internet service delivery.
+- Scalable MPLS VPN architecture.
+- Improved network segmentation and security.
+- Practical service-provider engineering experience.
 
-Future improvements include:
+## Limitations and Future Improvements
 
-- Dual upstream ISP connectivity.
-- Redundant BGP edge routers.
-- Redundant customer access connections.
-- BFD and faster failure detection.
-- Network monitoring using SNMP and syslog.
-- IPv6 and dual-stack services.
-- Automated configuration management.
-- Comprehensive convergence and performance testing.
-- Conditional VPN default-route withdrawal testing.
+- Implement redundant upstream ISP and BGP edge routers.
+- Implement conditional VPN default route withdrawal.
+- Measure network convergence and transition packet loss.
+- Introduce BFD and centralized network monitoring.
+- Validate DNS, application traffic and network throughput.
+- Extend security and production-scale testing.
 
-Exact failover convergence time was not measured.
-DNS and application-level connectivity were not tested.
-Anti-spoofing drop traffic requires further analysis.
+## Disclaimer
 
-## 10. Project Deliverables
+This project is an educational laboratory implementation. It demonstrates practical networking concepts and is not intended to represent a fully production-ready ISP deployment.
 
-- Network topology.
-- Technical project documentation.
-- Sanitized device configurations.
-- Implementation and verification screenshots.
-- Project overview presentation.
-- Network testing and failover results.
+## Conclusion
 
-Project files will be added as the repository is organized.
+The project successfully demonstrates the integration of OSPF, MPLS, MP-BGP, VRF, NAT, and network security within a simulated service-provider infrastructure.
 
-## 11. Skills Demonstrated
-
-- ISP Network Architecture
-- MikroTik RouterOS
-- MPLS Layer 3 VPN
-- OSPF and BGP Routing
-- VRF and Route Target Management
-- Network Security
-- Network Redundancy
-- Network Troubleshooting
-- Technical Documentation
-
-## 12. Conclusion
-
-This project demonstrates the practical implementation
-of a multi-customer ISP network using MPLS L3VPN,
-dynamic routing, centralized internet services,
-and redundant core infrastructure.
-
-The lab provides a foundation for understanding
-service provider networks and enterprise connectivity
-solutions.
+It provides a practical foundation for advanced network engineering and scalable ISP service design.
 
 ## Author
 
-**Abdirahman Abdulkadir Yusuf**
+**Baracetamol**
 
-Network Engineering Portfolio Project
+Network Engineering | ISP Infrastructure | Routing & Switching | MPLS | BGP
 
-Completed: December 2026
+GitHub: [baracetamol](https://github.com/baracetamol)
