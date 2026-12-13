@@ -4,7 +4,9 @@
 Professional network architecture of the ISP Core Network
 Infrastructure with MPLS L3VPN, BGP and OSPF.
 
-![Network Topology](Network-Topology.png)
+
+![ISP Core Network Topology](Topology/Network-Topology.png)
+
 
 ## Architecture Overview
 
