@@ -1,0 +1,139 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="ISP Architecture" id="0">
+    <mxGraphModel dx="3039" dy="1222" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=28;fontStyle=1;fontColor=#0F172A;align=center;" value="ISP CORE NETWORK INFRASTRUCTURE | MPLS L3VPN" vertex="1">
+          <mxGeometry height="45" width="1240" x="180" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="core" parent="1" style="rounded=1;arcSize=20;fillColor=#F1F5F9;strokeColor=#94A3B8;dashed=1;verticalAlign=top;spacingTop=15;fontSize=16;fontStyle=1;" value="AS65000 | OSPF AREA 0 | MPLS / LDP | MP-BGP VPNv4" vertex="1">
+          <mxGeometry height="490" width="700" x="450" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="zone1" parent="1" style="rounded=1;fillColor=#EFF6FF;strokeColor=#2563EB;verticalAlign=top;spacingTop=12;html=1;fontSize=13;fontStyle=1;" value="CUSTOMER A | SITE 1&lt;br&gt;192.168.10.0/24 | RT 65000:100" vertex="1">
+          <mxGeometry height="235" width="380" x="30" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="zone2" parent="1" style="rounded=1;fillColor=#ECFDF5;strokeColor=#15803D;verticalAlign=top;spacingTop=12;html=1;fontSize=13;fontStyle=1;" value="CUSTOMER B | SITE 1&lt;br&gt;192.168.30.0/24 | RT 65000:200" vertex="1">
+          <mxGeometry height="235" width="380" x="30" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="zone3" parent="1" style="rounded=1;fillColor=#EFF6FF;strokeColor=#2563EB;verticalAlign=top;spacingTop=12;html=1;fontSize=13;fontStyle=1;" value="CUSTOMER A | SITE 2&lt;br&gt;192.168.20.0/24 | RT 65000:100" vertex="1">
+          <mxGeometry height="235" width="380" x="1190" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="zone4" parent="1" style="rounded=1;fillColor=#ECFDF5;strokeColor=#15803D;verticalAlign=top;spacingTop=12;html=1;fontSize=13;fontStyle=1;" value="CUSTOMER B | SITE 2&lt;br&gt;192.168.40.0/24 | RT 65000:200" vertex="1">
+          <mxGeometry height="235" width="380" x="1190" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="ISP" parent="1" style="shape=mxgraph.cisco.routers.router;html=1;fillColor=#0369A1;strokeColor=#FFFFFF;verticalLabelPosition=bottom;verticalAlign=top;fontSize=13;fontStyle=1;" value="ISP&lt;br&gt;10.255.0.254/32" vertex="1">
+          <mxGeometry height="55" width="90" x="755" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="EDGE" parent="1" style="shape=mxgraph.cisco.routers.router;html=1;fillColor=#0369A1;strokeColor=#FFFFFF;verticalLabelPosition=bottom;verticalAlign=top;fontSize=13;fontStyle=1;" value="BGP-EDGE&lt;br&gt;10.255.0.5/32" vertex="1">
+          <mxGeometry height="55" width="90" x="755" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="P1" parent="1" style="shape=mxgraph.cisco.routers.router;html=1;fillColor=#0369A1;strokeColor=#FFFFFF;verticalLabelPosition=bottom;verticalAlign=top;fontSize=13;fontStyle=1;" value="P1&lt;br&gt;10.255.0.1/32" vertex="1">
+          <mxGeometry height="55" width="90" x="585" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="P2" parent="1" style="shape=mxgraph.cisco.routers.router;html=1;fillColor=#0369A1;strokeColor=#FFFFFF;verticalLabelPosition=bottom;verticalAlign=top;fontSize=13;fontStyle=1;" value="P2&lt;br&gt;10.255.0.2/32" vertex="1">
+          <mxGeometry height="55" width="90" x="925" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="PE1" parent="1" style="shape=mxgraph.cisco.routers.router;html=1;fillColor=#0369A1;strokeColor=#FFFFFF;verticalLabelPosition=bottom;verticalAlign=top;fontSize=13;fontStyle=1;" value="PE1&lt;br&gt;10.255.0.3/32" vertex="1">
+          <mxGeometry height="55" width="90" x="510" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="PE2" parent="1" style="shape=mxgraph.cisco.routers.router;html=1;fillColor=#0369A1;strokeColor=#FFFFFF;verticalLabelPosition=bottom;verticalAlign=top;fontSize=13;fontStyle=1;" value="PE2&lt;br&gt;10.255.0.4/32" vertex="1">
+          <mxGeometry height="55" width="90" x="1000" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="net" parent="1" style="shape=cloud;fillColor=#DBEAFE;strokeColor=#64748B;html=1;" value="Internet" vertex="1">
+          <mxGeometry height="55" width="90" x="755" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="CE1" parent="1" style="shape=mxgraph.cisco.routers.router;html=1;fillColor=#0369A1;strokeColor=#FFFFFF;verticalLabelPosition=bottom;verticalAlign=top;fontSize=13;fontStyle=1;" value="CE1" vertex="1">
+          <mxGeometry height="48" width="75" x="310" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="CE2" parent="1" style="shape=mxgraph.cisco.routers.router;html=1;fillColor=#0369A1;strokeColor=#FFFFFF;verticalLabelPosition=bottom;verticalAlign=top;fontSize=13;fontStyle=1;" value="CE2" vertex="1">
+          <mxGeometry height="48" width="75" x="310" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="CE3" parent="1" style="shape=mxgraph.cisco.routers.router;html=1;fillColor=#0369A1;strokeColor=#FFFFFF;verticalLabelPosition=bottom;verticalAlign=top;fontSize=13;fontStyle=1;" value="CE3" vertex="1">
+          <mxGeometry height="48" width="75" x="1210" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="CE4" parent="1" style="shape=mxgraph.cisco.routers.router;html=1;fillColor=#0369A1;strokeColor=#FFFFFF;verticalLabelPosition=bottom;verticalAlign=top;fontSize=13;fontStyle=1;" value="CE4" vertex="1">
+          <mxGeometry height="48" width="75" x="1210" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="PC1" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.pc;html=1;verticalLabelPosition=bottom;verticalAlign=top;fontSize=12;" value="PC1&lt;br&gt;192.168.10.100" vertex="1">
+          <mxGeometry height="48" width="75" x="65" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="PC2" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.pc;html=1;verticalLabelPosition=bottom;verticalAlign=top;fontSize=12;" value="PC2&lt;br&gt;192.168.30.100" vertex="1">
+          <mxGeometry height="48" width="75" x="65" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="PC3" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.pc;html=1;verticalLabelPosition=bottom;verticalAlign=top;fontSize=12;" value="PC3&lt;br&gt;192.168.20.100" vertex="1">
+          <mxGeometry height="48" width="75" x="1450" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="PC4" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.pc;html=1;verticalLabelPosition=bottom;verticalAlign=top;fontSize=12;" value="PC4&lt;br&gt;192.168.40.100" vertex="1">
+          <mxGeometry height="48" width="75" x="1450" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="SW1" parent="1" style="shape=mxgraph.cisco.switches.workgroup_switch;html=1;verticalLabelPosition=bottom;verticalAlign=top;fontSize=12;" value="SW1" vertex="1">
+          <mxGeometry height="45" width="65" x="185" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="SW2" parent="1" style="shape=mxgraph.cisco.switches.workgroup_switch;html=1;verticalLabelPosition=bottom;verticalAlign=top;fontSize=12;" value="SW2" vertex="1">
+          <mxGeometry height="45" width="65" x="185" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="net" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="ISP" value="DHCP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="ISP" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="EDGE" value="eBGP | 203.0.113.0/30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="EDGE" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="P1" value="10.0.0.0/30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="EDGE" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="P2" value="10.0.0.4/30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="P1" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="P2" value="10.0.0.8/30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="P1" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="PE1" value="10.0.0.12/30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="P1" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="PE2" value="10.0.0.16/30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="P2" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="PE1" value="10.0.0.20/30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="P2" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="PE2" value="10.0.0.24/30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="PE1" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="CE1" value="172.16.0.0/30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="PE1" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="CE2" value="172.16.0.4/30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="PE2" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="CE3" value="172.16.0.8/30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="PE2" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="CE4" value="172.16.0.12/30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="CE1" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="SW1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="SW1" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="PC1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="CE2" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="SW2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="SW2" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="PC2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="CE3" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="PC3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="CE4" style="endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#64748B;fontSize=11;labelBackgroundColor=#FFFFFF;html=1;" target="PC4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="foot" parent="1" style="text;html=1;align=center;fontSize=16;fontColor=#475569;" value="Lab topology | MikroTik RouterOS 7.6 | PNETLab | Core ECMP | Upstream AS65001" vertex="1">
+          <mxGeometry height="40" width="1300" x="150" y="900" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
