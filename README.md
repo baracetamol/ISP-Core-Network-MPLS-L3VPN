@@ -88,6 +88,7 @@ The network delivers isolated MPLS Layer 3 VPN services, centralized internet co
 | [Configurations](Configurations/) | Router and switch configuration files |
 | [Verification](Verification/) | Network testing and verification evidence |
 | [Presentation](Presentation/) | Professional project presentation |
+| [PNETLab](PNETLab/) | Downloadable PNETLab lab topology and import instructions |
 
 ## Key Benefits
 
